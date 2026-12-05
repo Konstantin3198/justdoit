@@ -1,0 +1,38 @@
+{% load tailwind_cli %}
+{% load static %}
+<!DOCTYPE html>
+<html lang='en'>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>JustDoIt</title>
+        {% tailwind_css %}
+    </head> 
+    <body class="flex flex-col items-center gap-y-20">   
+      <header class="w-[80%] h-20 flex items-center justify-between">
+        <div class="flex items-center gap-x-1">
+           <div class="w-8 overflow-hidden content-center">
+              <img src="{% static 'tasks/images/logo.svg' %}" alt="logo"/>
+           </div>
+           <div class="flex gap-x-4 items-center">
+              <h1 class="text-2xl font-bold text-indigo-700">JustDoIt</h1>
+              <span class="h-6 border text-indigo-700/30"></span>
+           </div>
+           <h2 href="" class="text-lg font-bold md:block hidden text-[#252525] ml-4">Individual</h2>
+        </div>
+        <div class="flex gap-x-3 items-center text-lg font-bold">
+            <a href="/login/" class="text-[#252525] hover:bg-[#252525]/10 px-2 py-1 rounded-lg">
+                Log in
+            </a>
+            <a href="/signup/" class="text-white rounded-lg bg-indigo-700 px-3.5 py-1.5">
+                Sign Up
+            </a>
+        </div>
+      </header>
+      <main class="w-full flex justify-center">
+        {% block base_contain %}
+
+        {% endblock %}
+      </main>
+    </body>
+</html>

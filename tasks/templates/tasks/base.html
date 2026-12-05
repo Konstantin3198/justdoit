@@ -1,0 +1,130 @@
+{% extends 'base_tasks.html' %}
+{% load static %}
+
+{%  block base_contain %}
+<div class="bg-[#F2F2F2] ring-1 ring-[#e7e5e5]
+   lg:w-[calc(100%-60px)] max-w-500 w-full h-auto overflow-hidden
+  rounded-2xl shadow-lg flex flex-col">
+  <header class="h-10 flex justify-center items-center gap-x-1">
+    <div class="w-8 overflow-hidden object-cover">
+        <img src="{% static 'tasks/images/logo.svg' %}" alt="logo"/>
+    </div>
+    <div class="flex gap-x-5 items-center">
+      <h2 class="text-2xl font-bold tracking-wide text-indigo-700">JustDoIt</h2>
+    </div>
+  </header>
+  <main class="grid grid-cols-12 text-[#252525]">
+    <section class="col-span-3 flex flex-col mx-5 gap-y-6">
+      <div class="flex flex-col gap-y-5">
+        <div class="flex items-center gap-x-4">
+          <div class="w-16 min-w-14 rounded-full ring ring-neutral-200 overflow-hidden">
+          {% if user.user_img %}
+            <img src="{{user.user_img.url}}" alt="user"/>
+          {% else %}
+            <img src="{% static 'tasks/images/user.svg' %}" alt="default photo"/>
+          {% endif %}
+          </div>  
+          <div class="flex flex-col gap-x-6 items-start">
+            <h2 class="md:text-lg text-md font-bold line-clamp-1">
+              {{request.user.username}}
+            </h2>
+            <form action="{% url 'logout' %}" method="POST">
+              {% csrf_token %}
+              <button type="submit" class="flex gap-x-1 items-center ring ring-gray-200 p-1.5 rounded-md shadow-xs hover:shadow-sm">
+                <p class="text-sm">logout</p>
+                <div class="w-5 overflow-hidden">
+                  <img src="{% static 'tasks/images/logout.svg' %}" alt="logout"/>
+                </div>
+              </button>  
+            </form>
+          </div>
+        </div>
+        <form action="/dashboard/tasks/search/" method="GET" class="w-full relative">
+            <input
+              class="w-full py-1.5 px-2 rounded-md shadow-md ring-1 ring-gray-200 focus:outline-0"
+              id="search"
+              name="query"
+              type="search" 
+              placeholder="Search"/>
+            <button class="w-5 overflow-hidden absolute inset-y-2.5 right-1">
+                <img src="{% static 'tasks/images/search.svg' %}" alt="search"/>
+            </button>
+          </form>
+      </div> 
+      <nav class="flex flex-col justify-between flex-1">
+        <ul class="flex flex-col gap-y-3 h-full">
+          {% for option in nav_options %}
+          <li>
+            <a href="{{option.url}}" class="flex justify-between rounded-sm {% if request.get_full_path == option.url %}bg-gray-300{%endif%} px-2 py-2.5 relative">
+              <span class="absolute {% if request.get_full_path == option.url %}border-[#0A62AD] border-2{%endif%} h-5 top-3 left-0 rounded-full in-focus:visible"></span>
+              <div class="flex items-center gap-x-3">
+                <div class="w-5 overflow-hidden">
+                  <img src="{% static option.static_url %}" alt="{{option.name}}"/>
+                </div>
+                <p>{{option.name}}</p>
+              </div>
+              {% if request.session.indices %}
+              {% if option.value == 'all'%}
+                <i class="bg-[#E4E4E4] rounded-full w-6 h-6 inline-grid place-content-center">{{request.session.indices.all}}</i>
+              {% elif option.value == 'important' %}
+                <i class="bg-[#E4E4E4] rounded-full w-6 h-6 inline-grid place-content-center">{{request.session.indices.important}}</i>
+              {% elif option.value == 'home' %}
+                <i class="bg-[#E4E4E4] rounded-full w-6 h-6 inline-grid place-content-center">{{request.session.indices.home}}</i>
+              {% elif option.value == 'personal' %}
+                <i class="bg-[#E4E4E4] rounded-full w-6 h-6 inline-grid place-content-center">{{request.session.indices.personal}}</i>
+              {% elif option.value == 'work' %}
+                <i class="bg-[#E4E4E4] rounded-full w-6 h-6 inline-grid place-content-center">{{request.session.indices.work}}</i>
+              {%endif%}
+              {% endif %}
+            </a>
+          </li>
+          {% endfor %}
+          <li class="mt-auto">
+            <a href="/dashboard/edit-account/" 
+              class="flex justify-between rounded-sm {% if request.resolver_match.url_name == 'edit-account' %}bg-gray-300{%endif%} px-2 py-2.5 relative">
+              <span class="absolute {% if request.resolver_match.url_name == 'edit-account' %}border-[#0A62AD] border-2{%endif%} h-5 top-3.5 left-0 rounded-full"></span>
+              <div class="flex items-center justify-between w-full">
+                <p>Account Settings</p>
+                <div class="w-6 h-6 overflow-hidden">
+                  <img src="{% static 'tasks/images/settings.svg' %}" alt="calendar"/>
+                </div> 
+              </div> 
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </section>
+    <section class="h-190 xl:col-span-6 col-span-9 text-[#252525] rounded-tl-2xl grid grid-cols-16 grid-rows-16 relative overflow-hidden ring-1 ring-gray-200 shadow-md">
+      {% block contain %}
+      {% endblock %}
+    </section>
+    <section class="lg:col-span-3 xl:block hidden">
+      <div class="flex justify-between items-center px-2 py-1">
+        <button id="backward" class="px-2.5 py-1 border border-gray-300 rounded-xl">&lt;</button>
+        <div class="flex gap-x-8 items-center">
+          <h2 id="calendar_header" class="text-lg font-bold"></h2>
+          <button id="today" class="px-2 py-1 border text-[#252525] border-gray-300 rounded-lg">Today</button>
+        </div>
+        <button id="forward" class="px-2.5 py-1 border border-gray-300 rounded-xl">&gt;</button>
+      </div>
+      <div class="overflow-y-scroll">
+        <div class="grid grid-cols-7 w-180 gap-x-0.5">
+          <h3 class="text-md text-[#252525]/80 font-bold border border-gray-300 py-1">Monday</h3>
+          <h3 class="text-md text-[#252525]/80 font-bold border border-gray-300 py-1">Tuesday</h3>
+          <h3 class="text-md text-[#252525]/80 font-bold border border-gray-300 py-1">Wednesday</h3>
+          <h3 class="text-md text-[#252525]/80 font-bold border border-gray-300 py-1">Thursday</h3>
+          <h3 class="text-md text-[#252525]/80 font-bold border border-gray-300 py-1">Friday</h3>
+          <h3 class="text-md text-[#252525]/80 font-bold border border-gray-300 py-1">Saturday</h3>
+          <h3 class="text-md text-[#252525]/80 font-bold border border-gray-300 py-1">Sunday</h3>
+        </div>
+        <div id="calendar_main" class="grid grid-cols-7 grid-rows-6 w-180 gap-0.5">
+          
+        </div>
+      </div>  
+    </section>
+  </main>
+  <script type="module" src="{% static 'tasks/js/calendar.js' %}">
+  </script>
+</div>
+{% endblock %}
+

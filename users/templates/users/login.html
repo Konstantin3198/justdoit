@@ -1,0 +1,28 @@
+{% extends 'users/auth_base.html' %}
+
+{% block title %}Login{% endblock %}
+{% block form_action %}{% url 'login' %}{% endblock %}
+
+{% block contain %}
+<div class="flex flex-col gap-y-6">
+   
+    <div class="flex flex-col gap-y-1">
+        <label for="_email" class="text-[#252525]/80 text-lg font-semibold">Email</label>
+        <input type="email" id="_email" name="email" required class="px-3 py-2 rounded-md outline-0 shadow-md border border-gray-200 focus:ring-2 focus:ring-indigo-400"/>
+    </div>
+    <div class="flex flex-col gap-y-1">
+        <label for="_password" class="text-[#252525]/80 text-lg font-semibold">Password</label>
+        <input type="password" id="_password" name="password" required class="px-3 py-2 rounded-md outline-0 shadow-md border border-gray-200 focus:ring-2 focus:ring-indigo-400"/>
+        <p class="text-sm text-red-500">{{error|default:''}}</p>
+    </div>
+</div>
+    <button type="submit" class="text-2xl text-white bg-indigo-700 px-4.5 py-3 mt-12 rounded-xl mb-4">
+        Log in
+    </button>
+    <p class="text-sm text-[#252525] mx-auto">
+        Don't have an account 
+        <a href="/signup" class="text-indigo-700 decoration-solid decoration-indigo-700 underline">
+            Sign up
+        </a>
+    </p>
+{% endblock %}

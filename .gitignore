@@ -1,0 +1,12 @@
+# Environment files
+venv/
+.env
+
+# Django
+profile-pics/
+staticfiles/
+
+#Python bytecode & caches
+__pycache__/
+*py[cod]
+.pytest_cache/

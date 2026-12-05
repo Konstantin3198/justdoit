@@ -1,0 +1,51 @@
+{% extends 'users/auth_base.html' %}
+
+{% block title %}Sign Up{% endblock %}
+{% block form_action %}{% url 'signup' %}{% endblock %}
+
+{% block contain %}
+<div class="flex flex-col gap-y-6">
+    <div class="flex flex-col gap-y-1">
+        <label for="_username" class="text-[#252525]/80 text-lg font-semibold">
+            Username<span class="text-red-500">*</span>
+        </label>
+        <input type="text" 
+          id="username" name="username" 
+          required placeholder="e.g.  John123"
+          value="{{request.POST.username|default:''}}"
+          class="px-3 py-2 rounded-md outline-0 shadow-md border border-gray-200 focus:ring-2 focus:ring-indigo-400"/>
+        <p class="text-sm text-red-500">{{errors.username|default:''}}</p>
+    </div>
+    <div class="flex flex-col gap-y-1">
+        <label for="_email" class="text-[#252525]/80 text-lg font-semibold">
+            Email<span class="text-red-500">*</span>
+        </label>
+        <input type="email" id="_email" name="email" 
+          value="{{request.POST.email|default:''}}"
+          required class="px-3 py-2 rounded-md outline-0 shadow-md border border-gray-200 focus:ring-2 focus:ring-indigo-400"/>
+        <p class="text-sm text-red-500">{{errors.email|default:''}}</p>
+    </div>
+    <div class="flex flex-col gap-y-1">
+        <label for="_password" class="text-[#252525]/80 text-lg font-semibold">
+            Password<span class="text-red-500">*</span>
+        </label>
+        <input 
+          type="password" 
+          id="_password" 
+          name="password" required 
+          value="{{request.POST.password|default:''}}"
+          class="px-3 py-2 rounded-md outline-0 shadow-md border border-gray-200 focus:ring-2 focus:ring-indigo-400"/>
+        <p class="text-sm text-red-500">{{errors.password|default:''}}</p>
+    </div>
+    <p class="text-sm text-red-500">{{errors.unknown|default:''}}</p>
+</div>
+    <button type="submit" class="text-2xl text-white bg-indigo-700 px-4.5 py-3 mt-10 rounded-xl mb-4">
+        Sign up with Email
+    </button>
+    <p class="text-sm text-[#252525] mx-auto">
+        Alredy signed up? 
+        <a href="/login" class="text-indigo-700 decoration-solid decoration-indigo-700 underline">
+            Go to login
+        </a>
+    </p>
+{% endblock %}

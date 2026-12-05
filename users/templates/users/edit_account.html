@@ -1,0 +1,104 @@
+{% extends 'tasks/base.html' %}
+{% load static %}
+
+{% block contain %}
+<div>
+  {% block form_contain %}
+  {% endblock %}
+</div>
+<div class="col-span-full row-span-full text-[#252525] pt-5 pb-2 px-7 flex flex-col gap-y-6">
+  <div class="flex justify-between items-center">
+    <div class="flex flex-col">
+      <h1 class="text-2xl font-bold">Your Account</h1>
+      <p class="text-md opacity-80">Edit your personal informations</p>
+    </div> 
+    <a href="/dashboard/form-delete/" class="bg-red-800 px-3 py-2 text-white text-lg font-semibold rounded-md shadow-md hover:opacity-80">
+      Delete Account
+    </a>
+  </div>
+  <div class="h-full w-full bg-white rounded-2xl flex 2xl:flex-row flex-col gap-x-2 gap-y-6 px-2 py-4 overflow-y-scroll">
+    <form action="/dashboard/edit-account/" method="POST" enctype="multipart/form-data"
+      class="h-fit flex flex-col flex-1 gap-y-4 px-3 py-6 rounded-xl shadow-sm ring-1 ring-gray-200">
+      {% csrf_token %}
+      <div class="flex gap-x-4 items-center">
+        <div class="w-28 h-28 overflow-hidden shadow-sm ring-1 ring-gray-100 rounded-full inline-grid items-center justify-items-center">
+          {% if user.user_img %}
+          <img src="{{user.user_img.url}}" alt="your photo"/>
+          {% else %}
+          <img src="{% static 'tasks/images/user.svg' %}" alt="default photo"/>
+          {% endif %}
+        </div>
+        <div class="flex flex-col items-center">  
+          <label for="user_pic" class="flex flex-col items-center justify-center shadow-sm rounded-lg px-4 py-2 bg-indigo-700 hover:bg-indigo-500">
+            <div class="flex flex-col items-center justify-center text-center">
+              <p class="text-lg text-white font-bold">
+                Click to upload 
+              </p>
+            </div>
+            <input id="user_pic" name="user_pic" type="file" class="sr-only" />
+          </label>
+          <p class="text-xs opacity-80">png, webp, or jpg (max 2.5mb)</p> 
+        </div>
+      </div>
+       <p class="text-sm text-red-500">{{errors.file|default:''}}</p>
+      <h3 class="text-[#252525]/80 text-2xl font-bold mt-4">Change Your Info</h3>
+      <div class="flex flex-col gap-y-1">
+        <label for="username" class="font-bold opacity-90">
+            Username
+        </label>
+        <input type="text" required name="username" id="username" value="{{user.username|default:''}}" class="px-3 py-2 rounded-md focus:outline-0 border border-gray-200 shadow-md focus:ring-2 focus:ring-indigo-400"/>
+        <p class="text-sm text-red-500">{{errors.username|default:''}}</p>
+      </div>
+      <div class="flex flex-col gap-y-1">
+        <label for="email" class="font-bold opacity-90">
+            Email
+        </label>
+        <input type="email" required name="email" id="email" value="{{user.email|default:''}}" class="px-3 py-2 rounded-md focus:outline-0 border border-gray-200 shadow-md focus:ring-2 focus:ring-indigo-400"/>
+        <p class="text-sm text-red-500">{{errors.email|default:''}}</p>
+      </div>
+      <div class="flex gap-x-8 mt-4">
+        <button type="submit" class="text-lg font-bold w-fit ring-1 ring-gray-300 px-3 py-2 rounded-lg shadow-sm hover:bg-gray-200">
+          Save
+        </button>
+        <a href="/dashboard/tasks/" class="text-lg font-bold w-fit ring-1 ring-gray-300 px-3 py-2 rounded-lg shadow-sm hover:bg-gray-200">
+          Cancel
+        </a>
+      </div>
+    </form>
+    <form action="/dashboard/edit-password/" method="POST" class="h-fit flex-1 flex flex-col gap-y-6 px-3 py-6 rounded-xl shadow-sm ring-1 ring-gray-200">
+      {% csrf_token %}
+      <h3 class="text-[#252525]/80 text-2xl font-bold mt-4">Change Your Password</h3>
+      <div class="flex flex-col gap-y-1">
+        <label for="curr_password" class="font-bold opacity-90">
+          Current Password
+        </label>
+        <input type="password" required name="current_password" id="curr_password" class="px-3 py-2 rounded-md focus:outline-0 border border-gray-200 shadow-md focus:ring-2 focus:ring-indigo-400"/>
+        <p class="text-sm text-red-500">{{errors.current_password|default:''}}</p>
+      </div>
+      <div class="flex flex-col gap-y-1">
+        <label for="password" class="font-bold opacity-90">
+          New Password
+        </label>
+        <input type="password" required name="password" id="password" class="px-3 py-2 rounded-md focus:outline-0 border border-gray-200 shadow-md focus:ring-2 focus:ring-indigo-400"/>
+        <p class="text-sm text-red-500">{{errors.password|default:''}}</p>
+      </div>
+      <div class="flex flex-col gap-y-1">
+        <label for="conf_password" class="font-bold opacity-90">
+            Confirm New Password
+        </label>
+        <input type="password" required name="conf_password" id="conf_password" class="px-3 py-2 rounded-md focus:outline-0 border border-gray-200 shadow-md focus:ring-2 focus:ring-indigo-400"/>
+        <p class="text-sm text-red-500" id="match_error"></p>
+      </div> 
+      <div class="flex gap-x-8 mt-4">
+        <button type="submit" class="text-lg font-bold w-fit ring-1 ring-gray-300 px-3 py-2 rounded-lg shadow-sm hover:bg-gray-200">
+          Change Password
+        </button>
+        <a href="/dashboard/tasks/" class="text-lg font-bold w-fit ring-1 ring-gray-300 px-3 py-2 rounded-lg shadow-sm hover:bg-gray-200">
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+  <script type="module" src="{% static 'users/js/edit_account.js' %}"></script>
+</div>
+{% endblock %}

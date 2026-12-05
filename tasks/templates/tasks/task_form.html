@@ -1,0 +1,57 @@
+{% extends 'tasks/base.html' %}
+{% load static %}
+
+{% block contain %}
+
+<h3 class="text-3xl font-bold col-start-2 col-end-16 row-start-2 row-end-3">
+   {% if task.id %}Edit Task{% else %}Add Task{% endif %}
+</h3>
+<form action={% if task.id %}"/dashboard/tasks/{{task.id}}/edit/upload/"{% else %}"/dashboard/tasks/create/upload/"{% endif %}
+   method="POST" class="col-start-2 col-end-16 row-start-3 row-end-16 flex flex-col gap-y-10">
+   {% csrf_token %}
+   <div class='flex flex-col gap-y-1 w-[90%]'>
+      <label for="description" class="text-xl font-bold">
+         Description
+      </label>
+      <input type="text" id="description" name="description" required value="{{task.description}}"
+       class="px-3 py-2 rounded-md focus:outline-0 border border-gray-200 shadow-md focus:ring-2 focus:ring-indigo-400"/>
+      <p class="text-sm text-red-500">{{errors.description|default:''}}</p>
+   </div>
+   <div class="flex flex-col gap-y-1 w-[90%]">
+      <label for="category" class="text-xl font-bold">Category:</label>
+      <select id="category" name="category" required class="border-2 border-gray-200 px-3 py-2 rounded-md shadow-md">
+         <option value="work" {% if task.category == "work" %}selected{% endif %}>Work</option>
+         <option value="personal" {% if task.category == "personal" %}selected{% endif %}>Personal</option>
+         <option value="home" {% if task.category == "home" %}selected{% endif %}>Home</option>
+      </select>
+      <p class="text-sm text-red-500">{{errors.category}}</p>
+   </div>
+   <div class="flex flex-col gap-y-1">
+      <p class="text-xl font-bold items-center">Important:</p>
+      <div class="flex gap-x-5">
+         <div class="flex items-center gap-x-1">
+           <input type="radio" id="yes" name="is_important" required value="true" {% if task.is_important == True %}checked{% endif %}/>  
+           <label for="_yes">Yes</label>
+         </div>
+         <div class="flex items-center gap-x-1">
+           <input type="radio" id="no" name="is_important" value="false" {% if task.is_important == False %}checked{% endif %}/>
+           <label for="no">No</label>
+         </div> 
+      </div>  
+   </div>
+   <div class='flex flex-col gap-y-1 mt-4 w-[90%]'>
+      <label for="starts_at" class="text-xl font-bold">Starts at:</label>
+      <input type="datetime-local" value={{task.starts_at}} id="starts_at" required name="starts_at" class="py-2 outline-0 rounded-md border border-gray-200 shadow-md focus:ring-2 focus:ring-indigo-400">
+      <p class="text-md text-red-500">{{errors.starts_at}}</p>
+   </div>
+   <div class="w-[90%] flex  gap-x-10 mt-14">
+      <button type="submit" class="text-lg font-bold ring-1 ring-gray-300 w-fit px-3 py-2 rounded-lg shadow-sm hover:bg-gray-200">
+        {%if task.id %}Edit{% else %}Submit{% endif %}
+      </button>
+      <a href="/dashboard/tasks/" class="text-lg font-bold ring-1 ring-gray-300 w-fit px-3 py-2 rounded-lg shadow-sm hover:bg-gray-200">
+         Cancel
+      </a>
+   </div>
+</form> 
+
+{% endblock %}

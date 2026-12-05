@@ -1,0 +1,17 @@
+{% extends 'base_users.html' %}
+
+{% block base_contain %}
+
+    <form action="{% block form_action %}{% endblock %}" method="POST" class="md:w-130 w-full flex flex-col">
+        {% csrf_token %}
+        <fieldset class="w-full rounded-xl shadow-lg border border-gray-200">
+            <legend class="text-3xl text-indigo-700 font-bold ml-5">
+                {% block title %}{% endblock %}
+            </legend>
+            <div class="w-[90%] mx-auto mt-10 flex flex-col pb-3">
+                {% block contain %}
+                {% endblock %}
+            </div>  
+        </fieldset>   
+    </form>
+{% endblock %}

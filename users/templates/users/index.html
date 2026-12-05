@@ -1,0 +1,25 @@
+{% extends 'base_users.html' %}
+{% load static %}
+{% block base_contain %}
+<div class="group md:w-250 md:h-150 w-full h-100 perspective-distant -mt-10">
+  <div class="relative h-full w-full transisition-transform duration-500 transform-3d group-hover:rotate-x-180">
+    <div class="absolute inset-0 rounded-4xl flex items-center justify-center overflow-hidden backface-hidden">
+      <img src="{% static 'users/images/main.jpeg' %}" alt="organize your daily tasks" class="rounded-4xl"/>
+    </div>
+    <div class="absolute inset-0 shadow-lg flex flex-col items-center gap-y-10 bg-white rounded-4xl rotate-x-180 backface-hidden">
+      <h3 class="text-5xl text-[#252525] text-center font-bold mt-20">
+        You <strong class="opacity-50 line-through">don't</strong> know where to start?
+      </h3>
+      <p class="text-[#252525]/70 text-xl font-bold w-[70%] min-w-100">
+        JustDoIt is an app that makes it simple to organize your daily tasks in one trasted and secure place.
+      </p>
+      <a href="/signup/" class="px-4.5 py-3 rounded-xl -mt-3 md:mt-14 text-white text-2xl font-bold bg-indigo-700 shadow-2xl transition hover:translate-y-1 duration-150 ease-out">
+        Start for free
+      </a>
+    </div> 
+  </div>
+</div>
+{% endblock %}
+          
+
+

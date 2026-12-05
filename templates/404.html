@@ -1,0 +1,16 @@
+{% load tailwind_cli %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Page Not Found (404)</title>
+      {% tailwind_css %}
+   </head>
+   <body class="min-h-screen flex flex-col items-center gap-y-3 border-2">
+      <h1 class="text-[#252525] font-bold text-4xl mt-10">404 - Page Not Found</h1>
+      <p class="text-[#252525] text-lg">Sorry, the page you're looking for does not exist.</p>
+      <a href="/" class="px-3 py-2 rounded-md shadow-md">Go Back</a>
+   </body>
+</html>

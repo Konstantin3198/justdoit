@@ -1,0 +1,72 @@
+{% extends 'tasks/base.html' %}
+{% load static %}
+{% block contain %}
+
+<img src="{% static 'tasks/images/background.jpg' %}" alt="wallpaper" class="absolute inset-0 object-cover w-full h-full"/>
+<div class="flex flex-col gap-y-1 text-white col-start-2 col-end-7 row-start-2 row-end-4 z-10">
+  <h1 class="text-4xl font-bold">{{current_date|date:"d/m/Y"}}</h1>
+  <h3 class="text-lg">{{current_date|date:"l, F d"}}</h3>
+</div>
+{% if tasks %}
+<ul id="tasks_container" class="flex flex-col gap-y-2 col-start-2 col-end-16 row-start-4 row-end-14 place-items-center h-auto overflow-y-scroll z-10">
+  {% for task in tasks %}
+  <li class="w-full py-3 px-1 grid grid-cols-10 grid-rows-2 items-center justify-end gap-y-2 bg-[#F6F6F6] rounded-lg">
+    <div class="w-6 h-6 rounded-full overflow-hidden border border-[#252525] place-self-center
+      col-start-1 col-end-2 row-span-2 inline-grid place-content-center">
+      <input
+        class="w-7 h-7"
+        type="checkbox" 
+        name="is_completed"  
+        id="{{task.id}}"
+        {%if task.is_completed %}checked{%endif%}
+        />    
+    </div>
+    <p id="description_{{task.id}}" class="col-start-2 col-end-8 row-start-1 row-end-2 text-lg line-clamp-2 overflow-x-scroll decoration-2 {%if task.is_completed %}line-through{%endif%}">
+      {{task.description}}
+    </p>
+    <div class="w-7 rounded-full col-start-10 col-end-11 row-start-1 row-end-2 justify-self-center">
+      {% if task.is_important %}
+        <img src="{% static 'tasks/images/important.svg' %}" alt="important"/>
+      {% else %}
+        <img src="{% static 'tasks/images/non-important.svg' %}" alt="non important"/>
+      {% endif %}
+    </div>  
+    <div class="col-start-2 col-end-6 row-start-2 row-end-3 flex justify-between z-10">
+      <p id="category_{{task.id}}" class="font-bold text-[#252525]/60 decoration-2 {%if task.is_completed %}line-through{%endif%}">{{task.category}}</p>
+      <strong id="date_{{task.id}}" class="text-[#252525]/80 decoration-2 {%if task.is_completed %}line-through{%endif%}">{{task.starts_at|date:"D ,M d  h:i a"}}</strong>
+    </div>
+    <div class="col-start-6 col-end-11 row-start-2 w-full justify-self-end row-end-3 flex justify-end gap-x-3">
+      <form method="POST" action="/dashboard/tasks/{{task.id}}/edit/" class="w-7 h-7 overflow-hidden shadow-sm rounded-lg border-gray-300 border">
+        {% csrf_token %}
+        <button type="submit">
+          <img src="{% static 'tasks/images/edit.svg' %}" alt="edit"/>
+        </button>
+      </form>
+      <form method="POST" action="/dashboard/tasks/{{task.id}}/delete/" class="w-7 h-7 overflow-hidden rounded-md shadow-sm border-gray-300 border">
+        {% csrf_token %}
+        <input type="hidden" name="_method" value="DELETE"/>
+        <button type="submit">
+          <img src="{% static 'tasks/images/remove.svg' %}" alt="delete"/>
+        </button>
+      </form>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+  <h3 class="col-start-2 col-end-16 row-start-4 row-end-14 place-content-center z-10 text-white text-2xl font-bold text-center">
+    No tasks added yet!
+  </h3>
+{% endif %}
+<form action="/dashboard/tasks/create/" method="POST" class="col-start-2 col-end-16 row-start-15 row-end-16 bg-white/80 rounded-sm relative shadow-md">
+  {% csrf_token %}
+  <input type="text" name="description" id="description" placeholder="Add a task" 
+    class="h-full w-full outline-0 pl-12 pr-2 py-2"/>
+  <button type="submit" class="w-8 overflow-hidden absolute inset-y-0 top-0.5 left-2">
+    <div class="w-full">
+      <img src="{% static 'tasks/images/add.svg' %}" alt="add"/>
+    </div>
+  </button>
+</form>
+<script type="module" src="{% static 'tasks/js/index.js' %}"></script>
+{% endblock %}
