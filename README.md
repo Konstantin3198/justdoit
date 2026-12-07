@@ -41,7 +41,7 @@ You can see the requirements.txt file for the entire list.
 6. Start the project's server:
    
    Note: If you don't have installed postgreSQL in you're machine or available in Docker. You should change the default database in you're settings.py file
-   to DATABASES = {'default': {'ENGINE':'django.db.backends.sqlite3}}, unless you'll get an error.
+   to DATABASES = {'default': {'ENGINE':'django.db.backends.sqlite3,'NAME': BASE_DIR / 'db.sqlite3'}}, unless you'll get an error.
    ```bash
    python manage.py tailwind runserver
    ```
