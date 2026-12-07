@@ -32,7 +32,7 @@ You can see the requirements.txt file for the entire list.
    ```
 4. Activate the virtual environemt:
    ```bash
-   activate .venv/bin
+   source .venv/bin/activaate
    ```
 5. Install all the requirements:
    ```bash
