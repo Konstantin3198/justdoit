@@ -28,11 +28,11 @@ You can see the requirements.txt file for the entire list.
    ```
 3. Create a virtual environment(Recommended):
    ```bash
-   python -m env .env
+   python -m venv .venv
    ```
 4. Activate the virtual environemt:
    ```bash
-   source .venv/bin/activaate
+   source .venv/bin/activate
    ```
 5. Install all the requirements:
    ```bash
