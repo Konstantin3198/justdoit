@@ -119,12 +119,13 @@ def edit_task(request:HttpRequest,id:str):
   task.category=task_validation.validated_data['category']
   task.is_important=task_validation.validated_data['is_important']
   task.starts_at=task_validation.validated_data['starts_at']
+  task.save(update_fields=['description','category','is_important','starts_at'])
   
   return redirect('/dashboard/tasks/')
 
 
-@login_required(login_url='/login/')
 
+@login_required(login_url='/login/')
 def edit_isCompleted(request:HttpRequest)->HttpResponse:
   user=request.user
   try:
@@ -139,6 +140,8 @@ def edit_isCompleted(request:HttpRequest)->HttpResponse:
     return JsonResponse( {"status": "error", "message": "Invalid JSON"}, status=400)
   
   return JsonResponse({"status":'ok',"id":task.id,"checked":task.is_completed},status=200)
+
+
 
 @login_required(login_url='/login/')
 @require_POST

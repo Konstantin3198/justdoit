@@ -15,7 +15,8 @@ from dotenv import load_dotenv
 import os
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / '.env')
+
+load_dotenv()
 
 MEDIA_URL="/profile-pics/"
 MEDIA_ROOT= BASE_DIR / 'profile-pics'
@@ -82,10 +83,10 @@ WSGI_APPLICATION = 'justdoit.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.getenv('NAME'),
-        'USER': os.getenv('USER'),
-        'PASSWORD': os.getenv('PASSWORD'),
+        'ENGINE':'django.db.backends.postgresql',
+        'NAME':os.getenv('NAME'),
+        'USER':os.getenv('user'),
+        'PASSWORD':os.getenv('PASSWORD'),
         'HOST':'127.0.0.1',
         'PORT':'5432'
     }
